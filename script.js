@@ -328,7 +328,10 @@ function switchView(viewName, updateHash = true) {
   });
 
   document.querySelectorAll('.sidebar-link').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-view-link') === viewName);
+    const isActive = btn.getAttribute('data-view-link') === viewName;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
   });
 
   $('topbar-view-title').textContent = VIEW_TITLES[viewName];
@@ -343,7 +346,8 @@ function switchView(viewName, updateHash = true) {
   if (viewName === 'team') renderTeamView();
   if (viewName === 'orders') renderOrdersView();
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
 function closeMobileSidebar() {
@@ -1142,8 +1146,15 @@ function bindEvents() {
     $('newsletter-email').value = ''; showToast('Subscribed');
   });
 
-  // Escape key
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAllOverlays(); closeMobileSidebar(); } });
+  // Keyboard support for product media cards and Escape-to-close overlays.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeAllOverlays(); closeMobileSidebar(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') &&
+        e.target.matches('.product-media[role="button"][data-open-product]')) {
+      e.preventDefault();
+      openProductModal(e.target.getAttribute('data-open-product'), 'overview');
+    }
+  });
 
   // Delegated global clicks
   document.addEventListener('click', (e) => {
