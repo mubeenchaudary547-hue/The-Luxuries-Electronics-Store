@@ -1669,3 +1669,152 @@ ul, ol { padding: 0; list-style: none; }
     line-height: 1.7;
   }
 }
+
+
+/* NOVA TECH — final visual refinement: hero, product showcase, and mobile comfort.
+   CSS-only and additive. Existing markup, assets, interactions, and 3D Interior Lab stay untouched. */
+
+/* Hero: improve text rhythm and keep the founder visual crisp without replacing artwork. */
+.hero-copy {
+  min-width: 0;
+}
+.hero-title {
+  max-width: 11.5ch;
+  line-height: 1.02;
+  text-wrap: pretty;
+}
+.hero-description {
+  text-wrap: pretty;
+}
+.hero-founder-visual {
+  border: 1px solid rgba(218,169,83,.14);
+  box-shadow: inset 0 0 50px rgba(212,175,55,.035);
+}
+.hero-founder-img {
+  transition: filter 420ms var(--ease-luxury), transform 600ms var(--ease-luxury);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-founder-visual:hover .hero-founder-img {
+    transform: scale(1.015);
+    filter: drop-shadow(0 0 34px rgba(220,164,76,.22));
+  }
+}
+
+/* Product showcase: consistent image stage and clearer card hierarchy. */
+.product-card {
+  min-width: 0;
+  isolation: isolate;
+}
+.product-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(218,169,83,.10);
+  background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 48%);
+}
+.product-img {
+  position: relative;
+  z-index: 0;
+  object-position: center;
+}
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.product-actions {
+  margin-top: auto;
+}
+.product-title,
+.product-tagline {
+  overflow-wrap: anywhere;
+}
+.products-grid.is-list .product-media {
+  display: block;
+}
+
+/* Mobile and tablet: protect spacing, tap targets, and readable product controls. */
+@media (max-width: 960px) {
+  .hero-content {
+    align-items: center;
+  }
+  .hero-copy {
+    padding-block: 4px;
+  }
+  .hero-actions {
+    row-gap: 10px;
+  }
+  .product-card {
+    height: 100%;
+  }
+}
+@media (max-width: 640px) {
+  .hero-title {
+    max-width: 12ch;
+    line-height: 1.02;
+  }
+  .hero-founder-visual {
+    border-radius: 4px;
+  }
+  .products-grid {
+    align-items: stretch;
+    gap: 14px;
+  }
+  .product-media {
+    aspect-ratio: 1 / .88;
+  }
+  .product-body {
+    padding: 14px;
+  }
+  .product-title {
+    line-height: 1.3;
+  }
+  .product-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .product-actions .btn,
+  .product-actions .compare-toggle-btn {
+    min-width: 0;
+  }
+  .product-actions .btn-primary {
+    flex: 1 1 100%;
+  }
+  .topbar {
+    gap: 10px;
+  }
+  .topbar-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 380px) {
+  .hero-content {
+    padding-inline: 15px;
+  }
+  .hero-title {
+    font-size: clamp(2.45rem, 11.5vw, 3.25rem);
+  }
+  .product-body {
+    padding: 12px;
+  }
+  .product-actions .btn {
+    white-space: normal;
+  }
+}
+
+/* Do not animate image transforms on touch devices or when reduced motion is requested. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .hero-founder-img {
+    transition: none;
+  }
+  .hero-founder-visual:hover .hero-founder-img {
+    transform: none;
+  }
+}
