@@ -285,8 +285,15 @@ function saveStorage(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); }
 function getCartTotals() {
   const subtotal = state.cart.reduce((s, e) => { const p = findProduct(e.productId); return p ? s + p.price * e.quantity : s; }, 0);
   const itemCount = state.cart.reduce((s, e) => s + e.quantity, 0);
+  const bundles = [
+    [1, 9, 11],
+    [4, 7, 12],
+    [2, 10, 8],
+  ];
+  const hasBundle = bundles.some((ids) => ids.every((id) => state.cart.some((entry) => entry.productId === id && entry.quantity > 0)));
+  const discount = hasBundle ? Math.round(subtotal * 0.10) : 0;
   const shipping = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : STANDARD_DELIVERY_FEE;
-  return { subtotal, shipping, total: subtotal + shipping, itemCount };
+  return { subtotal, discount, shipping, total: subtotal - discount + shipping, itemCount };
 }
 
 function showToast(title, msg = '') {
@@ -719,6 +726,29 @@ function addToCart(productId, qty = 1, finish = null) {
   showToast('Added to bag', `${product.name} (${f})`);
 }
 
+
+function addBundleToCart(bundleKey) {
+  const bundles = {
+    ultimate: [1, 9, 11],
+    creator: [4, 7, 12],
+    essentials: [2, 10, 8],
+  };
+  const ids = bundles[bundleKey];
+  if (!ids) return;
+  ids.forEach((id) => {
+    const product = findProduct(id);
+    if (!product) return;
+    const finish = product.finishes[0];
+    const existing = state.cart.find((entry) => entry.productId === id && entry.finish === finish);
+    if (existing) existing.quantity += 1;
+    else state.cart.push({ productId: id, quantity: 1, finish });
+  });
+  saveStorage(STORAGE_KEYS.cart, state.cart);
+  updateCounts();
+  renderCartDrawer();
+  showToast('Bundle added to bag', 'Your extra 10% bundle discount is applied automatically.');
+}
+
 function updateCartQty(productId, finish, delta) {
   const i = state.cart.findIndex((e) => e.productId === Number(productId) && e.finish === finish);
   if (i === -1) return;
@@ -737,7 +767,7 @@ function removeFromCart(productId, finish) {
 }
 
 function renderCartDrawer() {
-  const { subtotal, shipping, total, itemCount } = getCartTotals();
+  const { subtotal, discount, shipping, total, itemCount } = getCartTotals();
   $('cart-drawer-subtitle').textContent = `${itemCount} ${itemCount === 1 ? 'item' : 'items'}`;
   if (state.cart.length === 0) {
     $('cart-footer').hidden = true;
@@ -770,6 +800,8 @@ function renderCartDrawer() {
 
   $('cart-shipping-note').textContent = shipping === 0 ? 'Complimentary insured delivery unlocked.' : `Add ${formatPKR(FREE_DELIVERY_THRESHOLD - subtotal)} more for free delivery.`;
   $('cart-subtotal').textContent = formatPKR(subtotal);
+  $('cart-discount-line').hidden = discount === 0;
+  $('cart-discount').textContent = '− ' + formatPKR(discount);
   $('cart-shipping').textContent = shipping === 0 ? 'Complimentary' : formatPKR(shipping);
   $('cart-total').textContent = formatPKR(total);
 }
@@ -912,12 +944,14 @@ function openCheckoutModal() {
   $('checkout-form-view').hidden = false;
   $('checkout-success-view').hidden = true;
   clearCheckoutErrors();
-  const { subtotal, shipping, total } = getCartTotals();
+  const { subtotal, discount, shipping, total } = getCartTotals();
   $('checkout-summary-items').innerHTML = state.cart.map((e) => {
     const p = findProduct(e.productId); if (!p) return '';
     return `<div class="summary-product"><div class="summary-product-name">${esc(p.name)} × ${e.quantity}<small>${esc(e.finish)}</small></div><span class="tabular">${formatPKR(p.price * e.quantity)}</span></div>`;
   }).join('');
   $('checkout-subtotal').textContent = formatPKR(subtotal);
+  $('checkout-discount-line').hidden = discount === 0;
+  $('checkout-discount').textContent = '− ' + formatPKR(discount);
   $('checkout-shipping').textContent = shipping === 0 ? 'Complimentary' : formatPKR(shipping);
   $('checkout-total').textContent = formatPKR(total);
   $('overlay-backdrop').hidden = false;
@@ -965,6 +999,7 @@ function handleCheckoutSubmit(event) {
     <div class="summary-line"><span>Address</span><span>${esc(address)}, ${esc(city)}</span></div>
     <div class="summary-line"><span>Payment</span><span>${esc(paymentMethod)}</span></div>
     <div class="summary-line"><span>Subtotal</span><span class="tabular">${formatPKR(subtotal)}</span></div>
+    ${discount > 0 ? `<div class="summary-line"><span>Bundle discount (10%)</span><span class="tabular">− ${formatPKR(discount)}</span></div>` : ''}
     <div class="summary-line"><span>Delivery</span><span class="tabular">${shipping === 0 ? 'Complimentary' : formatPKR(shipping)}</span></div>
     <div class="summary-line summary-total"><span>Total</span><span class="tabular">${formatPKR(total)}</span></div>`;
 
@@ -1151,6 +1186,9 @@ function bindEvents() {
 
     const memberEl = e.target.closest('[data-member]');
     if (memberEl) { state.selectedMemberId = memberEl.getAttribute('data-member'); renderTeamView(); return; }
+
+    const bundleBtn = e.target.closest('[data-add-bundle]');
+    if (bundleBtn) { addBundleToCart(bundleBtn.getAttribute('data-add-bundle')); return; }
 
     const openProd = e.target.closest('[data-open-product]');
     if (openProd) { openProductModal(openProd.getAttribute('data-open-product'), 'overview'); }
