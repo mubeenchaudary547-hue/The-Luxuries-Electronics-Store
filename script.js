@@ -1,6 +1,6 @@
 /**
  * NOVA TECH — Multi-View Dark Luxury Electronics Studio (Pure Vanilla JS)
- * Curated by Mubeen with Sheraz, Ali & Ahsan.
+ * Founded and curated by Mubeen.
  * 100% static GitHub Pages compatible — all asset paths are relative (./assets/...).
  */
 
@@ -23,7 +23,7 @@ const VIEW_TITLES = {
   catalog: 'Signature Catalog',
   lab: '3D Interior Lab',
   compare: 'Compare Studio',
-  team: 'Mubeen & Team',
+  team: 'About Mubeen',
   orders: 'Saved & Orders',
   about: 'About & Care',
 };
@@ -37,46 +37,8 @@ const IMAGES = {
 };
 
 /* ==========================================================================
-   2. TEAM DATA (Respectful, Authentic Roles Mapped From Group Portrait)
+   2. FOUNDER PROFILE
    ========================================================================== */
-const TEAM_MEMBERS = [
-  {
-    id: 'ali',
-    name: 'Ali',
-    role: 'Product Research & Quality Assurance',
-    portrait: './assets/team/ali.jpg',
-    marker: 1,
-    bio: 'Leads burn-in testing, acoustic calibration checks, and hands-on ergonomics reviews so every device leaving NOVA TECH feels composed from day one.',
-    detail: 'Frame position: Left · Classic Obsidian Shirt',
-  },
-  {
-    id: 'mubeen',
-    name: 'Mubeen',
-    role: 'Founder & Creative Director',
-    portrait: './assets/team/mubeen.jpg',
-    marker: 2,
-    bio: 'Founder of NOVA TECH who directs brand aesthetics, flagship hardware curation, and the interactive 3D studio experience.',
-    detail: 'Frame position: Center-Left · Signature Gold Watch & Brown Waistcoat',
-  },
-  {
-    id: 'sheraz',
-    name: 'Sheraz',
-    role: 'Co-Director · Systems & Architecture',
-    portrait: './assets/team/sheraz.jpg',
-    marker: 3,
-    bio: 'Oversees technical specifications, processor thermal validation, and long-range hardware roadmaps across smartphones and reference laptops.',
-    detail: 'Frame position: Center-Right (Tallest) · Cream Kameez & Brown Waistcoat',
-  },
-  {
-    id: 'ahsan',
-    name: 'Ahsan',
-    role: 'Head of Operations & Client Care',
-    portrait: './assets/team/ahsan.jpg',
-    marker: 4,
-    bio: 'Directs nationwide fulfillment across Lahore, Karachi, and Islamabad along with serialized 24-month warranty support and VIP order handling.',
-    detail: 'Frame position: Right · Patterned Brown Waistcoat',
-  },
-];
 
 /* ==========================================================================
    3. PRODUCT & 3D INTERNAL LAYER DATA (12 Flagship Models in PKR)
@@ -694,33 +656,10 @@ function renderCompare() {
 }
 
 /* ==========================================================================
-   11. MUBEEN & TEAM VIEW
+   11. FOUNDER VIEW (PROFILE IS PRESENTED IN THE ABOUT SECTION)
    ========================================================================== */
 function renderTeamView() {
-  const active = TEAM_MEMBERS.find((m) => m.id === state.selectedMemberId) || TEAM_MEMBERS[1];
-
-  document.querySelectorAll('.photo-hotspot').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-member') === active.id);
-  });
-
-  $('member-inspector').innerHTML = `
-    <img src="${active.portrait}" alt="${esc(active.name)}" class="inspector-portrait" />
-    <h4>${esc(active.name)}</h4>
-    <p class="member-role">${esc(active.role)}</p>
-    <p class="member-bio">${esc(active.bio)}</p>
-    <p class="member-trait">${esc(active.detail)}</p>
-  `;
-
-  $('team-grid').innerHTML = TEAM_MEMBERS.map((m) => `
-    <article class="team-card" data-member="${m.id}">
-      <img src="${m.portrait}" alt="${esc(m.name)}" class="team-card-img" />
-      <div class="team-card-body">
-        <h4>${esc(m.name)}</h4>
-        <span>${esc(m.role)}</span>
-        <p>${esc(m.detail)}</p>
-      </div>
-    </article>
-  `).join('');
+  // Founder portrait and introduction are displayed only in the About section.
 }
 
 /* ==========================================================================
