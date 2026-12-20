@@ -16,6 +16,7 @@ const STORAGE_KEYS = {
   wishlist: 'novatech_wishlist_v2',
   orders: 'novatech_orders_v2',
   compare: 'novatech_compare_v2',
+  reviews: 'novatech_customer_reviews_v1',
 };
 
 const VIEW_TITLES = {
@@ -256,6 +257,7 @@ const state = {
   wishlist: loadStorage(STORAGE_KEYS.wishlist, []),
   orders: loadStorage(STORAGE_KEYS.orders, []),
   compare: loadStorage(STORAGE_KEYS.compare, [1, 4, 7]),
+  reviews: loadStorage(STORAGE_KEYS.reviews, []),
   activeModalProductId: null,
   activeModalTab: 'overview',
   activeFinish: '',
@@ -281,6 +283,39 @@ function findProduct(id) { return PRODUCTS.find((p) => p.id === Number(id)); }
 function esc(text) { const d = document.createElement('div'); d.textContent = String(text); return d.innerHTML; }
 function loadStorage(k, fallback) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fallback; } catch { return fallback; } }
 function saveStorage(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+
+function renderReviews() {
+  const productSelect = $('review-product');
+  if (!productSelect) return;
+  const selectedProduct = productSelect.value || 'store';
+  productSelect.innerHTML = '<option value="store">Overall NOVA TECH experience</option>' +
+    PRODUCTS.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  productSelect.value = selectedProduct === 'store' || findProduct(selectedProduct) ? selectedProduct : 'store';
+
+  const reviews = Array.isArray(state.reviews) ? [...state.reviews] : [];
+  const count = reviews.length;
+  const average = count ? reviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / count : 0;
+  $('reviews-average').textContent = count ? average.toFixed(1) : '—';
+  $('reviews-average-stars').textContent = count ? '★'.repeat(Math.round(average)) + '☆'.repeat(5 - Math.round(average)) : '☆☆☆☆☆';
+  $('reviews-average-stars').setAttribute('aria-label', count ? `Average rating ${average.toFixed(1)} out of 5` : 'No ratings yet');
+  $('reviews-count').textContent = count === 1 ? '1 review' : `${count} reviews`;
+
+  const sort = $('reviews-sort').value;
+  reviews.sort((a, b) => sort === 'highest' ? b.rating - a.rating || b.createdAt - a.createdAt
+    : sort === 'lowest' ? a.rating - b.rating || b.createdAt - a.createdAt
+    : b.createdAt - a.createdAt);
+  $('reviews-list').innerHTML = reviews.length ? reviews.map((r) => {
+    const product = r.productId === 'store' ? 'Overall NOVA TECH experience' : (findProduct(r.productId)?.name || 'NOVA TECH product');
+    const date = new Date(r.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return `<article class="review-card">
+      <div class="review-card-top"><strong>${esc(r.name)}</strong><time datetime="${new Date(r.createdAt).toISOString()}">${date}</time></div>
+      <div class="review-card-stars" aria-label="${Number(r.rating)} out of 5 stars">${'★'.repeat(Number(r.rating))}${'☆'.repeat(5 - Number(r.rating))}</div>
+      <p class="review-product-label">${esc(product)}</p>
+      <p class="review-card-message">${esc(r.message)}</p>
+    </article>`;
+  }).join('') : '<p class="reviews-empty">No customer reviews yet. Be the first to share your experience.</p>';
+}
 
 function getCartTotals() {
   const subtotal = state.cart.reduce((s, e) => { const p = findProduct(e.productId); return p ? s + p.price * e.quantity : s; }, 0);
@@ -1133,6 +1168,29 @@ function bindEvents() {
   $('continue-shopping-btn').addEventListener('click', closeAllOverlays);
   $('view-orders-btn').addEventListener('click', () => { closeAllOverlays(); state.ordersTab = 'history'; switchView('orders'); });
 
+  // Customer reviews — stored locally until a shared review backend is connected.
+  $('reviews-sort').addEventListener('change', renderReviews);
+  $('review-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('review-name').value.trim();
+    const message = $('review-message').value.trim();
+    const rating = Number($('review-rating').value);
+    const productId = $('review-product').value;
+    const feedback = $('review-feedback');
+    feedback.classList.remove('is-success', 'is-error');
+    if (name.length < 2 || message.length < 10 || message.length > 600 || !Number.isInteger(rating) || rating < 1 || rating > 5) {
+      feedback.textContent = 'Please enter a name and a review of at least 10 characters, then choose a 1–5 star rating.';
+      feedback.classList.add('is-error');
+      return;
+    }
+    state.reviews.unshift({ id: `review-${Date.now()}`, name, message, rating, productId, createdAt: Date.now() });
+    saveStorage(STORAGE_KEYS.reviews, state.reviews);
+    $('review-form').reset();
+    renderReviews();
+    feedback.textContent = 'Thank you — your review has been saved in this browser.';
+    feedback.classList.add('is-success');
+  });
+
   // Newsletter
   $('newsletter-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1158,6 +1216,14 @@ function bindEvents() {
 
   // Delegated global clicks
   document.addEventListener('click', (e) => {
+    const reviewJump = e.target.closest('[data-review-jump]');
+    if (reviewJump) {
+      e.preventDefault();
+      const section = $('customer-reviews');
+      section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      $('review-name').focus({ preventScroll: true });
+      return;
+    }
     const viewBtn = e.target.closest('[data-view-link]');
     if (viewBtn) { e.preventDefault(); switchView(viewBtn.getAttribute('data-view-link')); return; }
 
@@ -1230,6 +1296,7 @@ function init() {
   updateCounts();
   renderCartDrawer();
   renderWishlistDrawer();
+  renderReviews();
   bindEvents();
 
   const initialHash = window.location.hash.replace('#', '');
