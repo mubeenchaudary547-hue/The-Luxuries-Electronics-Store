@@ -369,7 +369,7 @@ function buildProductCardHTML(product) {
           </svg>
         </button>
         <button type="button" class="product-3d-trigger" data-open-3d="${product.id}">3D Interior</button>
-        <img src="${product.image}" alt="${esc(product.name)}" class="product-img ${product.tintClass}" style="${product.imageStyle}" loading="lazy" />
+        <img src="${product.image}" alt="${esc(product.name)}" class="product-img ${product.tintClass}" style="${product.imageStyle}" loading="lazy" decoding="async" />
       </div>
       <div class="product-body">
         <div class="product-meta">
@@ -420,7 +420,7 @@ function renderCategories() {
     const count = PRODUCTS.filter((p) => p.category === c.name).length;
     return `
       <button type="button" class="category-card" data-category-jump="${esc(c.name)}">
-        <div class="category-media"><img src="${c.image}" alt="${esc(c.name)}" class="category-img" loading="lazy" /></div>
+        <div class="category-media"><img src="${c.image}" alt="${esc(c.name)}" class="category-img" loading="lazy" decoding="async" /></div>
         <div class="category-body">
           <h3 class="category-name">${esc(c.name)}</h3>
           <p class="category-count tabular">${count} models · ${esc(c.description)}</p>
@@ -629,7 +629,7 @@ function renderCompare() {
                 <select class="input-control select-control compare-select" data-compare-slot="${idx}" aria-label="Swap comparison device ${idx + 1}">
                   ${optionsHTML(p.id)}
                 </select>
-                <img src="${p.image}" alt="${esc(p.name)}" class="compare-prod-img ${p.tintClass}" style="${p.imageStyle}" />
+                <img src="${p.image}" alt="${esc(p.name)}" class="compare-prod-img ${p.tintClass}" style="${p.imageStyle}" loading="lazy" decoding="async" />
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                   <button type="button" class="btn-link" data-open-3d="${p.id}">3D View</button>
                   <button type="button" class="drawer-remove-btn" data-toggle-compare="${p.id}">Remove</button>
@@ -787,7 +787,7 @@ function renderCartDrawer() {
     const p = findProduct(e.productId); if (!p) return '';
     return `
       <div class="drawer-item">
-        <img src="${p.image}" alt="${esc(p.name)}" class="drawer-item-img ${p.tintClass}" style="${p.imageStyle}" />
+        <img src="${p.image}" alt="${esc(p.name)}" class="drawer-item-img ${p.tintClass}" style="${p.imageStyle}" loading="lazy" decoding="async" />
         <div>
           <div class="drawer-item-top">
             <div><div class="drawer-item-title">${esc(p.name)}</div><div class="drawer-item-meta">${esc(e.finish)}</div></div>
@@ -836,7 +836,7 @@ function renderWishlistDrawer() {
     const p = findProduct(id); if (!p) return '';
     return `
       <div class="drawer-item">
-        <img src="${p.image}" alt="${esc(p.name)}" class="drawer-item-img ${p.tintClass}" style="${p.imageStyle}" />
+        <img src="${p.image}" alt="${esc(p.name)}" class="drawer-item-img ${p.tintClass}" style="${p.imageStyle}" loading="lazy" decoding="async" />
         <div>
           <div class="drawer-item-top">
             <div><div class="drawer-item-title">${esc(p.name)}</div><div class="drawer-item-meta">${formatPKR(p.price)}</div></div>
@@ -893,7 +893,7 @@ function renderProductModal(productId, selectedFinish, tab) {
                <div class="scene-3d-assembly is-exploded is-orbiting ${bp.shape}" id="pdp-3d-assembly">${build3DAssemblyHTML(p)}</div>
                <p class="stage-hint">Drag to inspect internal layers</p>
              </div>`
-          : `<div class="pdp-media"><img src="${p.image}" alt="${esc(p.name)}" class="pdp-img ${p.tintClass}" style="${p.imageStyle}" /></div>`}
+          : `<div class="pdp-media"><img src="${p.image}" alt="${esc(p.name)}" class="pdp-img ${p.tintClass}" style="${p.imageStyle}" decoding="async" /></div>`}
       </div>
       <div>
         <p class="pdp-meta">${esc(p.category)} · Rated ${p.rating.toFixed(1)} (${p.reviews} reviews)</p>
