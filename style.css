@@ -1818,3 +1818,71 @@ ul, ol { padding: 0; list-style: none; }
     transform: none;
   }
 }
+
+
+/* NOVA TECH bundle deals — additive styling for the new storefront section. */
+.bundle-deals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.bundle-deal-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(218,169,83,.2);
+  border-radius: var(--radius-md);
+  background: linear-gradient(155deg, rgba(255,255,255,.035), rgba(255,255,255,.008) 55%), #0b0b0f;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18);
+  transition: transform 220ms var(--ease-luxury), border-color 220ms ease, box-shadow 220ms ease;
+}
+.bundle-deal-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(218,169,83,.58);
+  box-shadow: 0 18px 42px rgba(0,0,0,.3), 0 0 24px rgba(218,169,83,.07);
+}
+.bundle-deal-media {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #24232a, #0b0b0f 72%);
+}
+.bundle-deal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .88;
+  transition: transform 500ms var(--ease-luxury);
+}
+.bundle-deal-card:hover .bundle-deal-img { transform: scale(1.045); }
+.bundle-deal-discount {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 7px 10px;
+  border: 1px solid rgba(218,169,83,.65);
+  border-radius: 999px;
+  color: #f1c16d;
+  background: rgba(7,7,8,.82);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.bundle-deal-content { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
+.bundle-deal-kicker { color: var(--gold-soft); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
+.bundle-deal-content h3 { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.1; }
+.bundle-deal-content p:not(.bundle-deal-kicker) { min-height: 3.4em; color: var(--text-muted); font-size: .82rem; line-height: 1.7; }
+.bundle-deal-content .btn { margin-top: auto; }
+.bundle-deal-note { margin-top: 16px; color: var(--text-muted); font-size: .75rem; line-height: 1.65; }
+.bundle-discount-line { color: #e9b75e; }
+@media (max-width: 960px) {
+  .bundle-deals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .bundle-deals-grid { grid-template-columns: 1fr; gap: 16px; }
+  .bundle-deal-media { height: 175px; }
+  .bundle-deal-content { padding: 17px; }
+  .bundle-deal-content p:not(.bundle-deal-kicker) { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bundle-deal-card, .bundle-deal-img { transition: none; }
+}
