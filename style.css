@@ -1521,3 +1521,151 @@ ul, ol { padding: 0; list-style: none; }
     transform: none;
   }
 }
+
+
+/* NOVA TECH finishing pass — navigation clarity, refined interactions, and footer detail.
+   Additive CSS only: all existing sections, assets, layouts, and behaviours remain intact. */
+
+/* Navigation: clearer active state and a more deliberate luxury finish. */
+.studio-sidebar {
+  background: linear-gradient(180deg, #0b0b0f 0%, #08080b 100%);
+  border-right-color: rgba(218,169,83,.16);
+}
+.brand-logo {
+  transition: color var(--t-fast), letter-spacing var(--t-base), text-shadow var(--t-fast);
+}
+.brand-logo:hover {
+  color: #f0d79b;
+  text-shadow: 0 0 22px rgba(212,175,55,.16);
+}
+.sidebar-link {
+  position: relative;
+  min-height: 43px;
+}
+.sidebar-link.active {
+  box-shadow: inset 2px 0 0 var(--gold);
+}
+.sidebar-link.active .nav-ico {
+  color: var(--gold-soft);
+}
+.sidebar-meta {
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Top action bar: subtle separation without changing its structure. */
+.topbar {
+  border-bottom-color: rgba(218,169,83,.18);
+}
+.topbar-actions .icon-btn {
+  position: relative;
+  transition: color var(--t-fast), background-color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+}
+.topbar-actions .icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(218,169,83,.28);
+}
+.action-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent tactile feedback across existing interactive elements. */
+.sidebar-link,
+.footer-link-btn,
+.finish-btn,
+.mode-btn,
+.cat-filter-btn,
+.product-wishlist-btn,
+.qty-btn {
+  transition-timing-function: var(--ease-luxury);
+}
+.btn:focus-visible,
+.icon-btn:focus-visible,
+.sidebar-link:focus-visible,
+.footer-link-btn:focus-visible,
+.finish-btn:focus-visible,
+.mode-btn:focus-visible,
+.cat-filter-btn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+.product-card,
+.category-card,
+.offer-card {
+  backface-visibility: hidden;
+}
+.category-card:focus-visible,
+.product-card:focus-within {
+  border-color: rgba(218,169,83,.48);
+}
+.product-img,
+.category-img,
+.offer-img {
+  will-change: transform;
+}
+
+/* Footer: stronger visual hierarchy while retaining every existing link and detail. */
+.site-footer {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(212,175,55,.055), transparent 42%),
+    #060608;
+  border-top-color: rgba(218,169,83,.28);
+}
+.footer-grid {
+  gap: clamp(24px, 3vw, 42px);
+}
+.footer-brand .brand-logo {
+  display: inline-flex;
+  margin-bottom: 2px;
+}
+.footer-heading {
+  position: relative;
+  padding-bottom: 9px;
+}
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  height: 1px;
+  background: rgba(218,169,83,.72);
+}
+.footer-link-btn,
+.footer-contact a {
+  transition: color var(--t-fast), transform var(--t-fast);
+}
+.footer-link-btn:hover {
+  color: var(--gold-soft);
+  transform: translateX(3px);
+}
+.footer-contact a:hover {
+  color: var(--gold-soft);
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.035);
+  margin-top: 2px;
+}
+
+/* Keep motion polished but restrained, and honour reduced-motion preferences. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover {
+    box-shadow: 0 7px 24px rgba(212,175,55,.16);
+  }
+  .category-card:hover,
+  .product-card:hover {
+    will-change: transform;
+  }
+}
+@media (max-width: 640px) {
+  .site-footer {
+    padding: 38px 18px 22px;
+  }
+  .footer-grid {
+    gap: 26px;
+    padding-bottom: 28px;
+  }
+  .footer-bottom {
+    line-height: 1.7;
+  }
+}
