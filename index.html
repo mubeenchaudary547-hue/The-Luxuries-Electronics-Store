@@ -321,6 +321,56 @@
               </div>
             </div>
 
+            <!-- Bundle Deals: add-on section; existing Curated Offers remain unchanged. -->
+            <div class="content-section section-divider bundle-deals-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Limited-Time Combos</p>
+                  <h2 class="section-title">NOVA Bundle Deals</h2>
+                </div>
+                <p class="section-subtitle">Choose a three-device combo and save an extra 10% when all three are in your bag.</p>
+              </div>
+              <div class="bundle-deals-grid">
+                <article class="bundle-deal-card">
+                  <div class="bundle-deal-media">
+                    <img src="./public/assets/products/smartphone.jpg" alt="Aura smartphone" class="bundle-deal-img" loading="lazy" />
+                    <span class="bundle-deal-discount">EXTRA 10% OFF</span>
+                  </div>
+                  <div class="bundle-deal-content">
+                    <p class="bundle-deal-kicker">01 · Flagship Lifestyle</p>
+                    <h3>Ultimate Tech Trio</h3>
+                    <p>Aura X1 Pro Titanium + Chronos Ultra Titanium + Nocturne Buds Gold</p>
+                    <button type="button" class="btn btn-primary btn-sm" data-add-bundle="ultimate">Add 3-Item Deal</button>
+                  </div>
+                </article>
+                <article class="bundle-deal-card">
+                  <div class="bundle-deal-media">
+                    <img src="./public/assets/products/laptop.jpg" alt="Slate laptop" class="bundle-deal-img" loading="lazy" />
+                    <span class="bundle-deal-discount">EXTRA 10% OFF</span>
+                  </div>
+                  <div class="bundle-deal-content">
+                    <p class="bundle-deal-kicker">02 · Work &amp; Play</p>
+                    <h3>Creator's Desk Trio</h3>
+                    <p>Slate 15 Pro OLED + Sonata ANC Studio + Volt 100W GaN Kit</p>
+                    <button type="button" class="btn btn-primary btn-sm" data-add-bundle="creator">Add 3-Item Deal</button>
+                  </div>
+                </article>
+                <article class="bundle-deal-card">
+                  <div class="bundle-deal-media">
+                    <img src="./public/assets/products/headphones.jpg" alt="Sonata studio headphones" class="bundle-deal-img" loading="lazy" />
+                    <span class="bundle-deal-discount">EXTRA 10% OFF</span>
+                  </div>
+                  <div class="bundle-deal-content">
+                    <p class="bundle-deal-kicker">03 · Everyday Premium</p>
+                    <h3>Daily Essentials Trio</h3>
+                    <p>Aura S1 Compact + Chronos Classic 42 + Sonata Reference Lite</p>
+                    <button type="button" class="btn btn-primary btn-sm" data-add-bundle="essentials">Add 3-Item Deal</button>
+                  </div>
+                </article>
+              </div>
+              <p class="bundle-deal-note">Bundle discount is applied automatically in your bag when all three products from a deal are present. Deals are part of this demo storefront.</p>
+            </div>
+
           </section>
 
           <!-- ============================================================
@@ -652,6 +702,7 @@
       <div class="drawer-footer" id="cart-footer" hidden>
         <div class="shipping-note" id="cart-shipping-note"></div>
         <div class="summary-line"><span>Subtotal</span><span class="tabular" id="cart-subtotal">Rs. 0</span></div>
+        <div class="summary-line bundle-discount-line" id="cart-discount-line" hidden><span>Bundle discount (10%)</span><span class="tabular" id="cart-discount">− Rs. 0</span></div>
         <div class="summary-line"><span>Delivery</span><span class="tabular" id="cart-shipping">Rs. 0</span></div>
         <div class="summary-line summary-total"><span>Total</span><span class="tabular" id="cart-total">Rs. 0</span></div>
         <div class="drawer-actions">
@@ -761,6 +812,7 @@
               <div class="summary-items" id="checkout-summary-items"></div>
               <div class="summary-totals">
                 <div class="summary-line"><span>Subtotal</span><span class="tabular" id="checkout-subtotal">Rs. 0</span></div>
+                <div class="summary-line bundle-discount-line" id="checkout-discount-line" hidden><span>Bundle discount (10%)</span><span class="tabular" id="checkout-discount">− Rs. 0</span></div>
                 <div class="summary-line"><span>Delivery</span><span class="tabular" id="checkout-shipping">Rs. 0</span></div>
                 <div class="summary-line summary-total"><span>Total Payable</span><span class="tabular" id="checkout-total">Rs. 0</span></div>
               </div>
