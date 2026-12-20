@@ -290,8 +290,15 @@ function getCartTotals() {
     [4, 7, 12],
     [2, 10, 8],
   ];
-  const hasBundle = bundles.some((ids) => ids.every((id) => state.cart.some((entry) => entry.productId === id && entry.quantity > 0)));
-  const discount = hasBundle ? Math.round(subtotal * 0.10) : 0;
+  const activeBundle = bundles.find((ids) => ids.every((id) => state.cart.some((entry) => entry.productId === id && entry.quantity > 0)));
+  const bundleSubtotal = activeBundle
+    ? activeBundle.reduce((sum, id) => {
+        const entry = state.cart.find((item) => item.productId === id);
+        const product = findProduct(id);
+        return sum + (entry && product ? product.price * Math.min(entry.quantity, 1) : 0);
+      }, 0)
+    : 0;
+  const discount = Math.round(bundleSubtotal * 0.10);
   const shipping = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : STANDARD_DELIVERY_FEE;
   return { subtotal, discount, shipping, total: subtotal - discount + shipping, itemCount };
 }
