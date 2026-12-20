@@ -27,6 +27,7 @@ const VIEW_TITLES = {
   team: 'About Mubeen',
   orders: 'Saved & Orders',
   about: 'About & Care',
+  reviews: 'Customer Reviews',
 };
 
 const IMAGES = {
@@ -1231,15 +1232,6 @@ function bindEvents() {
 
   // Delegated global clicks
   document.addEventListener('click', (e) => {
-    const reviewJump = e.target.closest('[data-review-jump]');
-    if (reviewJump) {
-      e.preventDefault();
-      switchView('about');
-      const section = $('customer-reviews');
-      section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      $('review-name').focus({ preventScroll: true });
-      return;
-    }
     const viewBtn = e.target.closest('[data-view-link]');
     if (viewBtn) { e.preventDefault(); switchView(viewBtn.getAttribute('data-view-link')); return; }
 
