@@ -2097,3 +2097,212 @@ ul, ol { padding: 0; list-style: none; }
   outline: 2px solid #e9b75e;
   outline-offset: 2px;
 }
+
+
+/* NOVA TECH cross-device refinement: Android phones, tablets and laptops. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-shell,
+.workspace,
+.main-content,
+.app-view {
+  min-width: 0;
+  max-width: 100%;
+}
+img {
+  max-width: 100%;
+}
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+.topbar {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.studio-sidebar {
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+@media (min-width: 961px) and (max-width: 1280px) {
+  .content-section {
+    padding-inline: clamp(20px, 2.5vw, 32px);
+  }
+  .topbar {
+    gap: 14px;
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 960px) {
+  .studio-sidebar {
+    width: min(300px, calc(100vw - 44px));
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+  .sidebar-nav {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .topbar {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .main-content {
+    width: 100%;
+  }
+  .content-section {
+    width: 100%;
+    padding-inline: clamp(16px, 3.2vw, 28px);
+  }
+  .compare-scroll,
+  .table-scroll,
+  .reviews-list-panel {
+    max-width: 100%;
+  }
+}
+@media (min-width: 400px) and (max-width: 640px) {
+  /* Two comfortable product columns on modern Android phones. */
+  .products-grid:not(.is-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .products-grid:not(.is-list) .product-media {
+    aspect-ratio: 1 / .92;
+  }
+  .products-grid:not(.is-list) .product-body {
+    padding: 12px;
+  }
+  .products-grid:not(.is-list) .product-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+    font-size: .67rem;
+  }
+  .products-grid:not(.is-list) .product-title {
+    font-size: 1.08rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .products-grid:not(.is-list) .product-tagline {
+    font-size: .72rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .products-grid:not(.is-list) .product-price-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 10px;
+  }
+  .products-grid:not(.is-list) .price-current {
+    font-size: .88rem;
+  }
+  .products-grid:not(.is-list) .product-actions {
+    gap: 6px;
+  }
+  .products-grid:not(.is-list) .product-actions .btn-primary,
+  .products-grid:not(.is-list) .product-actions .compare-toggle-btn {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding-inline: 7px;
+    font-size: .7rem;
+  }
+  .products-grid:not(.is-list) .product-3d-trigger {
+    font-size: .62rem;
+    padding: 6px 7px;
+  }
+  .products-grid:not(.is-list) .product-wishlist-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 399px) {
+  .products-grid:not(.is-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .topbar {
+    gap: 8px;
+  }
+  .topbar-title {
+    font-size: 1.15rem;
+  }
+  .topbar-actions {
+    gap: 0;
+  }
+  .topbar .icon-btn {
+    min-width: 38px;
+    padding-inline: 6px;
+  }
+  .content-section {
+    padding: 30px 14px;
+  }
+}
+@media (max-width: 640px) {
+  .topbar {
+    position: sticky;
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  .topbar-search .search-input {
+    font-size: 16px;
+  }
+  .input-control,
+  .select-control,
+  textarea {
+    font-size: 16px;
+  }
+  .compare-scroll {
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .btn,
+  .icon-btn,
+  .sidebar-link,
+  .cat-filter-btn,
+  .compare-toggle-btn,
+  .finish-btn,
+  .mode-btn,
+  .qty-btn {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .hero,
+  .content-section,
+  .site-footer {
+    overflow-wrap: anywhere;
+  }
+}
+@media (hover: none) and (pointer: coarse) {
+  .product-card:hover,
+  .bundle-deal-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .product-card:hover .product-img,
+  .bundle-deal-card:hover .bundle-deal-img {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .app-view {
+    animation: none;
+  }
+}
