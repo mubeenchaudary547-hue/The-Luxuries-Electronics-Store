@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA TECH — Luxury Electronics Studio by Mubeen</title>
+    <meta
+      name="description"
+      content="NOVA TECH flagship electronics studio led by Mubeen, Sheraz, Ali, and Ahsan. Explore luxury devices with interactive 3D interior views, comparison studio, and persistent shopping bag."
+    />
+    <meta property="og:title" content="NOVA TECH — Luxury Electronics Studio" />
+    <meta
+      property="og:description"
+      content="Explore flagship smartphones, ultrabooks, studio headphones, smartwatches, and precision accessories with interactive 3D interior layers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Cormorant Garamond (Display) + Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell" id="app-shell">
+      <!-- ============================================================
+           PERSISTENT LUXURY SIDEBAR (Collapsible Desktop / Drawer Mobile)
+           ============================================================ -->
+      <aside class="studio-sidebar" id="studio-sidebar" aria-label="Studio navigation">
+        <div class="sidebar-header">
+          <a href="#storefront" class="brand-logo" data-view-link="storefront">NOVA TECH</a>
+          <button
+            type="button"
+            class="icon-btn sidebar-close-btn"
+            id="close-sidebar-btn"
+            aria-label="Close navigation sidebar"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Main sections">
+          <p class="sidebar-group-label">Discover</p>
+          <button type="button" class="sidebar-link active" data-view-link="storefront">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Storefront</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view-link="catalog">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+            <span>Catalog</span>
+            <span class="sidebar-meta tabular">12</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view-link="lab">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span>3D Interior Lab</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view-link="compare">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Compare</span>
+            <span class="sidebar-meta tabular" id="sidebar-compare-count">3</span>
+          </button>
+
+          <p class="sidebar-group-label">Studio &amp; Account</p>
+          <button type="button" class="sidebar-link" data-view-link="team">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Mubeen &amp; Team</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view-link="orders">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Saved &amp; Orders</span>
+            <span class="sidebar-meta tabular" id="sidebar-orders-count">0</span>
+          </button>
+          <button type="button" class="sidebar-link" data-view-link="about">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span>About &amp; Care</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Founder Profile Anchor -->
+        <button type="button" class="sidebar-founder" data-view-link="team" aria-label="Meet Founder Mubeen and the team">
+          <img
+            src="./assets/team/mubeen.jpg"
+            alt="Mubeen, Founder of NOVA TECH"
+            class="sidebar-founder-avatar"
+          />
+          <div class="sidebar-founder-copy">
+            <strong>Mubeen</strong>
+            <span>Founder · Lead Director</span>
+          </div>
+        </button>
+      </aside>
+
+      <!-- ============================================================
+           MAIN WORKSPACE
+           ============================================================ -->
+      <div class="workspace">
+        <!-- Top Glassmorphism Action Bar -->
+        <header class="topbar" id="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn sidebar-toggle-btn"
+              id="open-sidebar-btn"
+              aria-label="Open navigation sidebar"
+              aria-controls="studio-sidebar"
+              aria-expanded="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="7" x2="21" y2="7" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="17" x2="21" y2="17" />
+              </svg>
+            </button>
+            <div class="topbar-view-meta">
+              <span class="topbar-title" id="topbar-view-title">Storefront</span>
+            </div>
+          </div>
+
+          <div class="topbar-search">
+            <label for="global-search-input" class="sr-only">Search catalog</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="global-search-input"
+              class="input-control search-input"
+              placeholder="Search devices, finishes, or specs..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              type="button"
+              class="icon-btn"
+              data-view-link="compare"
+              aria-label="Open comparison studio"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span class="action-count tabular" id="topbar-compare-count">3</span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn"
+              id="open-wishlist-btn"
+              aria-label="Open wishlist"
+              aria-controls="wishlist-drawer"
+              aria-expanded="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span class="action-count tabular" id="wishlist-count">0</span>
+            </button>
+            <button
+              type="button"
+              class="icon-btn cart-trigger"
+              id="open-cart-btn"
+              aria-label="Open shopping bag"
+              aria-controls="cart-drawer"
+              aria-expanded="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span class="action-count tabular" id="cart-count">0</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content">
+          <!-- ============================================================
+               VIEW 1: STOREFRONT
+               ============================================================ -->
+          <section class="app-view active" id="view-storefront" data-view="storefront">
+            <!-- Hero -->
+            <div class="hero">
+              <div class="hero-media">
+                <img
+                  src="./assets/products/hero-flagship.jpg"
+                  alt="NOVA TECH matte black titanium smartphone, brushed obsidian laptop, and champagne gold over-ear headphones on dark basalt stone"
+                  class="hero-bg-img"
+                />
+                <div class="hero-scrim" aria-hidden="true"></div>
+              </div>
+
+              <div class="hero-content">
+                <div class="hero-copy">
+                  <p class="hero-kicker">Curated by Mubeen &amp; Studio Team · Pakistan</p>
+                  <h1 class="hero-title">Precision Crafted in Obsidian &amp; Gold</h1>
+                  <p class="hero-description">
+                    Discover flagship smartphones, anodized ultrabooks, studio headphones, and sapphire wearables — inspect internal hardware layers in interactive 3D before you order.
+                  </p>
+                  <div class="hero-actions">
+                    <button type="button" class="btn btn-primary" data-view-link="catalog">Explore Catalog</button>
+                    <button type="button" class="btn btn-secondary" data-view-link="lab">Launch 3D Interior Lab</button>
+                  </div>
+                </div>
+
+                <!-- Featured 3D-Tilt Card -->
+                <article class="hero-featured tilt-card" aria-label="Featured flagship product">
+                  <div class="hero-featured-media" data-open-product="1" role="button" tabindex="0">
+                    <img
+                      src="./assets/products/smartphone.jpg"
+                      alt="Nova Aura X1 Pro Titanium smartphone"
+                      class="hero-featured-img"
+                    />
+                  </div>
+                  <div class="hero-featured-body">
+                    <p class="hero-featured-meta">Featured Release · Grade 5 Titanium</p>
+                    <h2 class="hero-featured-title">Aura X1 Pro Titanium</h2>
+                    <div class="hero-featured-price-row">
+                      <span class="price-current tabular">Rs. 279,900</span>
+                      <span class="price-original tabular">Rs. 319,900</span>
+                    </div>
+                    <div class="hero-featured-actions">
+                      <button type="button" class="btn btn-primary btn-sm" data-quick-add="1">Add to Bag</button>
+                      <button type="button" class="btn-link" data-open-3d="1">3D Interior</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="hero-strip">
+                <div class="hero-strip-grid">
+                  <div class="strip-item">
+                    <span class="strip-label">Official Warranty</span>
+                    <span class="strip-value">24 Months Nationwide</span>
+                  </div>
+                  <div class="strip-item">
+                    <span class="strip-label">Complimentary Delivery</span>
+                    <span class="strip-value">Orders over Rs. 50,000</span>
+                  </div>
+                  <div class="strip-item">
+                    <span class="strip-label">3D Hardware Inspection</span>
+                    <span class="strip-value">Exploded Interior Layers</span>
+                  </div>
+                  <div class="strip-item">
+                    <span class="strip-label">Founder &amp; Leadership</span>
+                    <span class="strip-value">Mubeen · Sheraz · Ali · Ahsan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Curated Departments</p>
+                  <h2 class="section-title">Shop by Category</h2>
+                </div>
+                <button type="button" class="btn-link" data-view-link="catalog">View all 12 models</button>
+              </div>
+              <div class="categories-grid" id="categories-grid"></div>
+            </div>
+
+            <!-- Featured Trio -->
+            <div class="content-section section-divider">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Signature Editions</p>
+                  <h2 class="section-title">Flagship Highlights</h2>
+                </div>
+                <p class="section-subtitle">Move across any card for 3D depth or launch the interior cutaway.</p>
+              </div>
+              <div class="products-grid" id="featured-products-grid"></div>
+            </div>
+
+            <!-- Curated Offers -->
+            <div class="content-section section-divider">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Seasonal Privileges</p>
+                  <h2 class="section-title">Curated Offers</h2>
+                </div>
+                <p class="section-subtitle">Limited allocation savings with full 2-year warranty coverage.</p>
+              </div>
+              <div class="offers-grid">
+                <article class="offer-card">
+                  <img src="./assets/products/laptop.jpg" alt="Nova Slate 15 Pro OLED Ultrabook" class="offer-img" />
+                  <div class="offer-scrim" aria-hidden="true"></div>
+                  <div class="offer-content">
+                    <p class="offer-kicker">Save Rs. 55,000 · Reference Display</p>
+                    <h3 class="offer-title">Slate 15 Pro OLED</h3>
+                    <p class="offer-desc">Machined aluminum workstation with 120Hz OLED calibration and 18-hour silent reserve.</p>
+                    <div class="offer-footer">
+                      <span class="price-current tabular">Rs. 384,900</span>
+                      <div class="offer-btn-row">
+                        <button type="button" class="btn btn-secondary btn-sm" data-open-3d="4">3D Interior</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-product="4">Inspect</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="offer-card">
+                  <img src="./assets/products/headphones.jpg" alt="Nova Sonata ANC Studio Headphones" class="offer-img" />
+                  <div class="offer-scrim" aria-hidden="true"></div>
+                  <div class="offer-content">
+                    <p class="offer-kicker">Save Rs. 24,000 · Studio Edition</p>
+                    <h3 class="offer-title">Sonata ANC Studio</h3>
+                    <p class="offer-desc">Beryllium 45mm drivers, lambskin cushions, and brushed champagne anodized hinges.</p>
+                    <div class="offer-footer">
+                      <span class="price-current tabular">Rs. 89,900</span>
+                      <div class="offer-btn-row">
+                        <button type="button" class="btn btn-secondary btn-sm" data-open-3d="7">3D Interior</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-product="7">Inspect</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Team Teaser Banner -->
+            <div class="content-section section-divider">
+              <div class="team-teaser">
+                <div class="team-teaser-copy">
+                  <p class="section-kicker">The People Behind NOVA TECH</p>
+                  <h2 class="section-title">Built by Mubeen &amp; Partners</h2>
+                  <p class="about-text">
+                    From product curation and acoustic tuning to nationwide delivery, meet the four friends powering the studio: <strong>Mubeen</strong> (Founder), <strong>Sheraz</strong>, <strong>Ali</strong>, and <strong>Ahsan</strong>.
+                  </p>
+                  <div class="hero-actions">
+                    <button type="button" class="btn btn-primary btn-sm" data-view-link="team">Meet the Team</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-view-link="about">Our Standards</button>
+                  </div>
+                </div>
+                <div class="team-teaser-media">
+                  <img
+                    src="./assets/aistudio/image_83cf755e.png"
+                    alt="NOVA TECH founders: Ali, Mubeen wearing a gold watch, Sheraz, and Ahsan"
+                    class="team-teaser-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 2: CATALOG (Deep Filter Sidebar + Grid/List View)
+               ============================================================ -->
+          <section class="app-view" id="view-catalog" data-view="catalog" hidden>
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Complete Hardware Lineup</p>
+                  <h2 class="section-title">Signature Catalog</h2>
+                </div>
+                <div class="catalog-header-controls">
+                  <span class="results-text" id="results-summary" aria-live="polite">Showing 12 products</span>
+                  <div class="view-mode-group" role="group" aria-label="Layout toggle">
+                    <button type="button" class="mode-btn active" id="view-grid-btn" aria-pressed="true" title="Grid view">Grid</button>
+                    <button type="button" class="mode-btn" id="view-list-btn" aria-pressed="false" title="List view">List</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="catalog-layout">
+                <!-- Deep Filter Sidebar -->
+                <aside class="filter-sidebar" aria-label="Product filters">
+                  <div class="filter-block">
+                    <label for="search-input" class="filter-heading">Keyword Search</label>
+                    <div class="search-field">
+                      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                      <input type="search" id="search-input" class="input-control search-input" placeholder="Search model or spec..." autocomplete="off" />
+                      <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+                    </div>
+                  </div>
+
+                  <div class="filter-block">
+                    <p class="filter-heading">Category</p>
+                    <div class="category-filter-list" id="category-tabs" role="tablist" aria-label="Categories">
+                      <button type="button" class="cat-filter-btn active" data-category="All">All Devices</button>
+                      <button type="button" class="cat-filter-btn" data-category="Smartphones">Smartphones</button>
+                      <button type="button" class="cat-filter-btn" data-category="Laptops">Laptops</button>
+                      <button type="button" class="cat-filter-btn" data-category="Headphones">Headphones</button>
+                      <button type="button" class="cat-filter-btn" data-category="Smartwatches">Smartwatches</button>
+                      <button type="button" class="cat-filter-btn" data-category="Accessories">Accessories</button>
+                    </div>
+                  </div>
+
+                  <div class="filter-block">
+                    <div class="range-label-row">
+                      <label for="max-price-range" class="filter-heading">Price Ceiling</label>
+                      <span class="tabular range-val" id="price-range-display">Rs. 550,000</span>
+                    </div>
+                    <input type="range" id="max-price-range" class="gold-slider" min="20000" max="550000" step="10000" value="550000" />
+                    <div class="price-inputs-row">
+                      <div>
+                        <label for="min-price-input" class="field-label">Min (Rs.)</label>
+                        <input type="number" id="min-price-input" class="input-control tabular" placeholder="0" min="0" step="5000" />
+                      </div>
+                      <div>
+                        <label for="max-price-input" class="field-label">Max (Rs.)</label>
+                        <input type="number" id="max-price-input" class="input-control tabular" placeholder="550000" min="0" step="5000" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="filter-block">
+                    <p class="filter-heading">Minimum Rating</p>
+                    <div class="radio-stack">
+                      <label class="check-row"><input type="radio" name="min-rating" value="0" checked /> <span>All ratings</span></label>
+                      <label class="check-row"><input type="radio" name="min-rating" value="4.8" /> <span>4.8 stars &amp; above</span></label>
+                      <label class="check-row"><input type="radio" name="min-rating" value="4.9" /> <span>4.9 stars &amp; above</span></label>
+                    </div>
+                  </div>
+
+                  <div class="filter-block">
+                    <label class="check-row">
+                      <input type="checkbox" id="discount-only-toggle" />
+                      <span>Special savings only</span>
+                    </label>
+                  </div>
+
+                  <div class="filter-block">
+                    <label for="sort-select" class="filter-heading">Sort Order</label>
+                    <select id="sort-select" class="input-control select-control">
+                      <option value="featured">Featured</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                      <option value="name-asc">Name: A to Z</option>
+                    </select>
+                  </div>
+
+                  <button type="button" class="btn btn-secondary btn-full btn-sm" id="reset-filters-btn">Reset All Filters</button>
+                </aside>
+
+                <!-- Results Pane -->
+                <div class="catalog-results">
+                  <div class="products-grid" id="loading-grid" aria-hidden="true" hidden></div>
+                  <div class="products-grid" id="products-grid"></div>
+                  <div class="empty-state" id="products-empty" hidden>
+                    <h3>No products match your selection</h3>
+                    <p>Broaden your price ceiling, reset ratings, or clear the search keyword.</p>
+                    <button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn">Show All 12 Products</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 3: 3D INTERIOR HARDWARE LAB
+               ============================================================ -->
+          <section class="app-view" id="view-lab" data-view="lab" hidden>
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Interactive Cutaway Studio</p>
+                  <h2 class="section-title">3D Interior Architecture</h2>
+                </div>
+                <p class="section-subtitle">Drag on the stage to orbit in 3D and explode internal hardware plates.</p>
+              </div>
+
+              <!-- Device Selector Strip -->
+              <div class="lab-selector" id="lab-selector" role="tablist" aria-label="Select device to inspect in 3D"></div>
+
+              <div class="lab-workspace">
+                <!-- Interactive 3D Stage -->
+                <div class="lab-stage-card">
+                  <div class="lab-controls-top">
+                    <div class="lab-product-meta">
+                      <h3 id="lab-product-name">Aura X1 Pro Titanium</h3>
+                      <span id="lab-product-cat">Smartphones · Drag to orbit</span>
+                    </div>
+                    <div class="lab-btn-group">
+                      <button type="button" class="mode-btn active" id="lab-explode-btn" aria-pressed="true">Exploded</button>
+                      <button type="button" class="mode-btn" id="lab-assemble-btn" aria-pressed="false">Assembled</button>
+                      <button type="button" class="mode-btn" id="lab-orbit-btn" aria-pressed="false">Auto Orbit</button>
+                      <button type="button" class="mode-btn" id="lab-reset-btn">Reset</button>
+                    </div>
+                  </div>
+
+                  <div class="scene-3d-viewport" id="lab-viewport" aria-label="Draggable 3D exploded product interior">
+                    <div class="scene-3d-assembly is-exploded" id="lab-assembly"></div>
+                    <p class="stage-hint">Drag horizontally or vertically to inspect internal plates</p>
+                  </div>
+
+                  <div class="lab-bottom-bar">
+                    <span class="price-current tabular" id="lab-product-price">Rs. 279,900</span>
+                    <div class="offer-btn-row">
+                      <button type="button" class="btn btn-secondary btn-sm" id="lab-details-btn">Full Specs</button>
+                      <button type="button" class="btn btn-primary btn-sm" id="lab-add-btn">Add to Bag</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Internal Layers Inspector Sidebar -->
+                <aside class="lab-layers-panel" aria-label="Internal layers breakdown">
+                  <h3 class="summary-heading">Internal Layer Stack</h3>
+                  <p class="layer-intro">Select any layer to illuminate its exact position inside the 3D chassis.</p>
+                  <div class="layers-list" id="lab-layers-list"></div>
+                </aside>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 4: COMPARE STUDIO
+               ============================================================ -->
+          <section class="app-view" id="view-compare" data-view="compare" hidden>
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Side-by-Side Matrix</p>
+                  <h2 class="section-title">Compare Devices</h2>
+                </div>
+                <p class="section-subtitle">Select up to three NOVA TECH releases to inspect specs, savings, and hardware finishes side by side.</p>
+              </div>
+              <div class="compare-container" id="compare-container"></div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 5: MUBEEN & TEAM
+               ============================================================ -->
+          <section class="app-view" id="view-team" data-view="team" hidden>
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Studio Leadership</p>
+                  <h2 class="section-title">Mubeen &amp; The Founding Circle</h2>
+                </div>
+                <p class="section-subtitle">Four friends building a refined technology destination with precision and trust.</p>
+              </div>
+
+              <!-- Founder Feature Card (Mubeen with Signature Gold Watch) -->
+              <article class="founder-feature">
+                <div class="founder-photo-wrap">
+                  <img
+                    src="./assets/team/mubeen-founder.jpg"
+                    alt="Mubeen, Founder of NOVA TECH, wearing his signature gold watch"
+                    class="founder-photo"
+                  />
+                </div>
+                <div class="founder-copy">
+                  <p class="section-kicker">Founder &amp; Creative Director</p>
+                  <h3 class="founder-name">Mubeen</h3>
+                  <p class="founder-quote">
+                    “Every detail in NOVA TECH — from the chamfered obsidian and gold aesthetic to the 3D interior cutaway explorer — exists because great electronics deserve to feel personal, transparent, and crafted to last.”
+                  </p>
+                  <p class="about-text">
+                    Identifiable in the studio portrait by his signature gold timepiece, Mubeen leads product curation, visual direction, and digital engineering at NOVA TECH alongside his trusted partners Sheraz, Ali, and Ahsan.
+                  </p>
+                  <dl class="founder-details">
+                    <div>
+                      <dt>Role</dt>
+                      <dd>Founder &amp; Director</dd>
+                    </div>
+                    <div>
+                      <dt>Signature Detail</dt>
+                      <dd>Gold Watch · Dark Waistcoat</dd>
+                    </div>
+                    <div>
+                      <dt>Contact</dt>
+                      <dd><a href="mailto:mubeenchaudary547@gmail.com">mubeenchaudary547@gmail.com</a></dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <!-- Interactive Group Photograph with Hotspots -->
+              <div class="group-showcase section-divider">
+                <div class="section-header">
+                  <div>
+                    <p class="section-kicker">Interactive Studio Portrait</p>
+                    <h3 class="section-title">Select a Member in the Frame</h3>
+                  </div>
+                  <p class="section-subtitle">Click any numbered marker to inspect their role and focus inside NOVA TECH.</p>
+                </div>
+
+                <div class="group-stage">
+                  <div class="group-photo-box">
+                    <img
+                      src="./assets/aistudio/image_83cf755e.png"
+                      alt="Full group portrait of Ali, Mubeen, Sheraz, and Ahsan"
+                      class="group-photo-img"
+                    />
+                    <button type="button" class="photo-hotspot" style="left: 13%; top: 58%;" data-member="ali" aria-label="Select Ali">1</button>
+                    <button type="button" class="photo-hotspot active" style="left: 37%; top: 47%;" data-member="mubeen" aria-label="Select Mubeen">2</button>
+                    <button type="button" class="photo-hotspot" style="left: 56%; top: 38%;" data-member="sheraz" aria-label="Select Sheraz">3</button>
+                    <button type="button" class="photo-hotspot" style="left: 78%; top: 46%;" data-member="ahsan" aria-label="Select Ahsan">4</button>
+                  </div>
+
+                  <aside class="member-inspector" id="member-inspector" aria-live="polite"></aside>
+                </div>
+              </div>
+
+              <!-- 4 Individual Team Portrait Cards -->
+              <div class="team-grid" id="team-grid"></div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 6: SAVED & ORDER HISTORY
+               ============================================================ -->
+          <section class="app-view" id="view-orders" data-view="orders" hidden>
+            <div class="content-section">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Client Workspace</p>
+                  <h2 class="section-title">Saved Wishlist &amp; Orders</h2>
+                </div>
+                <div class="view-mode-group" role="tablist">
+                  <button type="button" class="mode-btn active" id="tab-saved-btn" role="tab" aria-selected="true">Wishlist</button>
+                  <button type="button" class="mode-btn" id="tab-history-btn" role="tab" aria-selected="false">Order History</button>
+                </div>
+              </div>
+
+              <div id="saved-panel"></div>
+              <div id="history-panel" hidden></div>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               VIEW 7: ABOUT, TESTIMONIALS, FAQ & NEWSLETTER
+               ============================================================ -->
+          <section class="app-view" id="view-about" data-view="about" hidden>
+            <div class="content-section">
+              <div class="about-layout">
+                <div class="about-copy">
+                  <p class="section-kicker">About NOVA TECH</p>
+                  <h2 class="section-title">Engineered for Quiet Permanence</h2>
+                  <p class="about-text">
+                    Founded by Mubeen with Sheraz, Ali, and Ahsan, NOVA TECH brings international flagship standards—titanium architecture, sapphire optics, and acoustic calm—to discerning clients across Pakistan.
+                  </p>
+                  <p class="about-text">
+                    Every device dispatched from our Lahore, Karachi, and Islamabad galleries completes a 48-hour inspection cycle with serialized 24-month official warranty coverage.
+                  </p>
+                  <dl class="about-metrics">
+                    <div class="metric-item"><dt>Units Delivered</dt><dd class="tabular">42,000+</dd></div>
+                    <div class="metric-item"><dt>Warranty</dt><dd class="tabular">24 Months</dd></div>
+                    <div class="metric-item"><dt>Client Rating</dt><dd class="tabular">4.9 / 5.0</dd></div>
+                  </dl>
+                </div>
+                <div class="about-visual">
+                  <img src="./assets/products/smartwatch.jpg" alt="Brushed titanium smartwatch with sapphire glass" class="about-img" />
+                </div>
+              </div>
+            </div>
+
+            <div class="content-section section-divider">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Client Voices</p>
+                  <h2 class="section-title">Trusted Across Pakistan</h2>
+                </div>
+              </div>
+              <div class="testimonials-grid">
+                <blockquote class="testimonial-card">
+                  <p class="testimonial-quote">“The Slate 15 Pro replaced both my desktop grading monitor and travel laptop. Zero fan noise during 4K timelines and the obsidian finish looks brand new.”</p>
+                  <footer class="testimonial-author"><strong>Zainab Mansoor</strong><span>Creative Director, Lahore · Slate 15 Pro OLED</span></footer>
+                </blockquote>
+                <blockquote class="testimonial-card">
+                  <p class="testimonial-quote">“Acoustic balance on the Sonata ANC Studio rivals open-back reference headphones. Next-day insured delivery to Clifton arrived sealed with verification.”</p>
+                  <footer class="testimonial-author"><strong>Hamza Tariq</strong><span>Mastering Engineer, Karachi · Sonata ANC Studio</span></footer>
+                </blockquote>
+                <blockquote class="testimonial-card">
+                  <p class="testimonial-quote">“Being able to drag the 3D interior cutaway before purchasing gave me real confidence in the build quality. Exceptional curation by Mubeen’s team.”</p>
+                  <footer class="testimonial-author"><strong>Bilal Qureshi</strong><span>Principal Architect, Islamabad · Aura X1 Pro Titanium</span></footer>
+                </blockquote>
+              </div>
+            </div>
+
+            <div class="content-section section-divider">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">Client Care</p>
+                  <h2 class="section-title">Frequently Asked Questions</h2>
+                </div>
+              </div>
+              <div class="faq-list" id="faq-list">
+                <details class="faq-item" open>
+                  <summary>How does the 24-month official warranty work?</summary>
+                  <p>Every NOVA TECH order carries a serialized warranty covering hardware defects, battery health guarantees, and priority inspection in Lahore, Karachi, and Islamabad.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>When is nationwide delivery complimentary?</summary>
+                  <p>Orders totaling Rs. 50,000 or more automatically qualify for complimentary insured express shipping. Orders below Rs. 50,000 carry a flat Rs. 1,500 courier fee.</p>
+                </details>
+                <details class="faq-item">
+                  <summary>Are checkout payments processed live?</summary>
+                  <p>No. This storefront runs as a frontend showcase with LocalStorage cart, wishlist, and order history persistence so it hosts safely on GitHub Pages without exposing payment credentials.</p>
+                </details>
+              </div>
+            </div>
+
+            <div class="content-section newsletter-section">
+              <div class="newsletter-inner">
+                <div>
+                  <p class="section-kicker">Private Dispatch</p>
+                  <h2 class="newsletter-title">Early Access to Releases</h2>
+                  <p class="newsletter-desc">Receive showroom previews and seasonal titanium editions directly in your inbox.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form" novalidate>
+                  <label for="newsletter-email" class="sr-only">Email address</label>
+                  <div class="newsletter-input-row">
+                    <input type="email" id="newsletter-email" class="input-control newsletter-input" placeholder="you@domain.com" required />
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                  </div>
+                  <p class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></p>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Studio Footer -->
+        <footer class="site-footer">
+          <div class="footer-grid">
+            <div class="footer-brand">
+              <a href="#storefront" class="brand-logo" data-view-link="storefront">NOVA TECH</a>
+              <p class="footer-text">Flagship luxury electronics curated by Mubeen, Sheraz, Ali, and Ahsan. All prices in Pakistani Rupees (PKR).</p>
+            </div>
+            <div class="footer-col">
+              <h3 class="footer-heading">Navigation</h3>
+              <ul class="footer-links">
+                <li><button type="button" class="footer-link-btn" data-view-link="storefront">Storefront</button></li>
+                <li><button type="button" class="footer-link-btn" data-view-link="catalog">Catalog</button></li>
+                <li><button type="button" class="footer-link-btn" data-view-link="lab">3D Interior Lab</button></li>
+                <li><button type="button" class="footer-link-btn" data-view-link="compare">Compare Devices</button></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3 class="footer-heading">Studio</h3>
+              <ul class="footer-links">
+                <li><button type="button" class="footer-link-btn" data-view-link="team">Mubeen &amp; Team</button></li>
+                <li><button type="button" class="footer-link-btn" data-view-link="orders">Saved &amp; Orders</button></li>
+                <li><button type="button" class="footer-link-btn" data-view-link="about">About &amp; Care</button></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h3 class="footer-heading">Galleries &amp; Direct</h3>
+              <ul class="footer-contact">
+                <li>Gulberg III, Lahore</li>
+                <li>Clifton Block 4, Karachi</li>
+                <li>Blue Area, Islamabad</li>
+                <li><a href="mailto:mubeenchaudary547@gmail.com">mubeenchaudary547@gmail.com</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2026 NOVA TECH by Mubeen. All rights reserved.</p>
+            <p>Static GitHub Pages Ready · Pure HTML5, CSS3 &amp; Vanilla JS</p>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         BACKDROP, DRAWERS & MODALS
+         ============================================================ -->
+    <div class="overlay-backdrop" id="overlay-backdrop" hidden></div>
+
+    <!-- Shopping Bag Drawer -->
+    <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="cart-drawer-title">Shopping Bag</h2>
+          <p class="drawer-subtitle" id="cart-drawer-subtitle">0 items</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping bag">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="cart-items-container"></div>
+      <div class="drawer-footer" id="cart-footer" hidden>
+        <div class="shipping-note" id="cart-shipping-note"></div>
+        <div class="summary-line"><span>Subtotal</span><span class="tabular" id="cart-subtotal">Rs. 0</span></div>
+        <div class="summary-line"><span>Delivery</span><span class="tabular" id="cart-shipping">Rs. 0</span></div>
+        <div class="summary-line summary-total"><span>Total</span><span class="tabular" id="cart-total">Rs. 0</span></div>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-primary btn-full" id="proceed-checkout-btn">Proceed to Checkout</button>
+          <button type="button" class="btn-link" id="clear-cart-btn">Clear Shopping Bag</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Wishlist Drawer -->
+    <aside class="drawer" id="wishlist-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title" hidden>
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="wishlist-drawer-title">Saved Wishlist</h2>
+          <p class="drawer-subtitle" id="wishlist-drawer-subtitle">0 items</p>
+        </div>
+        <button type="button" class="icon-btn" id="close-wishlist-btn" aria-label="Close wishlist">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="wishlist-items-container"></div>
+    </aside>
+
+    <!-- Product Details Modal (with Overview + 3D Interior Cutaway tabs) -->
+    <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pdp-title" hidden>
+      <div class="modal-dialog modal-lg">
+        <button type="button" class="icon-btn modal-close" id="close-product-modal-btn" aria-label="Close product details">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div id="product-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+      <div class="modal-dialog modal-xl">
+        <button type="button" class="icon-btn modal-close" id="close-checkout-modal-btn" aria-label="Close checkout">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+
+        <div id="checkout-form-view">
+          <div class="checkout-header">
+            <p class="section-kicker">Demonstration Checkout</p>
+            <h2 class="modal-title" id="checkout-title">Complete Your Order</h2>
+            <p class="checkout-notice">Orders are saved locally to your Order History. No real card or payment is charged.</p>
+          </div>
+          <div class="checkout-grid">
+            <form id="checkout-form" class="checkout-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="customer-name" class="field-label">Full Name *</label>
+                  <input type="text" id="customer-name" class="input-control" placeholder="e.g. Ayesha Siddiqui" required />
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="form-group">
+                  <label for="customer-email" class="field-label">Email Address *</label>
+                  <input type="email" id="customer-email" class="input-control" placeholder="ayesha@domain.com" required />
+                  <span class="field-error" id="err-email"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="customer-phone" class="field-label">Phone Number *</label>
+                  <input type="tel" id="customer-phone" class="input-control tabular" placeholder="0300-1234567" required />
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="customer-city" class="field-label">City *</label>
+                  <select id="customer-city" class="input-control select-control" required>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Multan">Multan</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Quetta">Quetta</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="customer-address" class="field-label">Delivery Address *</label>
+                <textarea id="customer-address" class="input-control textarea-control" rows="3" placeholder="House / Street / Sector / Landmark" required></textarea>
+                <span class="field-error" id="err-address"></span>
+              </div>
+              <fieldset class="payment-fieldset">
+                <legend class="field-label">Payment Method *</legend>
+                <div class="payment-options">
+                  <label class="payment-option"><input type="radio" name="payment-method" value="Cash on Delivery" checked /><span><strong>Cash on Delivery</strong><small>Inspect parcel upon arrival</small></span></label>
+                  <label class="payment-option"><input type="radio" name="payment-method" value="Bank Transfer (Demo)" /><span><strong>Bank Transfer (Demo)</strong><small>Simulated reference confirmation</small></span></label>
+                  <label class="payment-option"><input type="radio" name="payment-method" value="Card Payment (Demo)" /><span><strong>Debit / Credit Card (Demo)</strong><small>No card data required</small></span></label>
+                </div>
+              </fieldset>
+              <button type="submit" class="btn btn-primary btn-full">Place Demonstration Order</button>
+            </form>
+            <aside class="checkout-summary" aria-label="Order summary">
+              <h3 class="summary-heading">Order Summary</h3>
+              <div class="summary-items" id="checkout-summary-items"></div>
+              <div class="summary-totals">
+                <div class="summary-line"><span>Subtotal</span><span class="tabular" id="checkout-subtotal">Rs. 0</span></div>
+                <div class="summary-line"><span>Delivery</span><span class="tabular" id="checkout-shipping">Rs. 0</span></div>
+                <div class="summary-line summary-total"><span>Total Payable</span><span class="tabular" id="checkout-total">Rs. 0</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="checkout-success-view" class="order-confirmation" hidden>
+          <div class="confirmation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <p class="section-kicker">Order Confirmed</p>
+          <h2 class="modal-title" id="confirmation-heading">Thank you for your order</h2>
+          <p class="confirmation-ref">Reference: <strong class="tabular" id="confirmation-order-id">NT-2026-0000</strong></p>
+          <p class="confirmation-desc" id="confirmation-details"></p>
+          <div class="confirmation-receipt" id="confirmation-receipt"></div>
+          <div class="offer-btn-row" style="justify-content: center;">
+            <button type="button" class="btn btn-secondary" id="view-orders-btn">View Order History</button>
+            <button type="button" class="btn btn-primary" id="continue-shopping-btn">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
