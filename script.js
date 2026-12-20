@@ -1,7 +1,7 @@
 /**
  * NOVA TECH — Multi-View Dark Luxury Electronics Studio (Pure Vanilla JS)
  * Founded and curated by Mubeen.
- * 100% static GitHub Pages compatible — all asset paths are relative (./assets/...).
+ * 100% static GitHub Pages compatible — all asset paths are relative (./public/assets/...).
  */
 
 'use strict';
@@ -29,11 +29,11 @@ const VIEW_TITLES = {
 };
 
 const IMAGES = {
-  smartphone: './assets/products/smartphone.jpg',
-  laptop: './assets/products/laptop.jpg',
-  headphones: './assets/products/headphones.jpg',
-  smartwatch: './assets/products/smartwatch.jpg',
-  accessories: './assets/products/accessories.jpg',
+  smartphone: './public/assets/products/smartphone.jpg',
+  laptop: './public/assets/products/laptop.jpg',
+  headphones: './public/assets/products/headphones.jpg',
+  smartwatch: './public/assets/products/smartwatch.jpg',
+  accessories: './public/assets/products/accessories.jpg',
 };
 
 /* ==========================================================================
