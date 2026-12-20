@@ -1950,3 +1950,54 @@ ul, ol { padding: 0; list-style: none; }
     margin-top: 2px;
   }
 }
+
+
+/* NOVA TECH customer reviews — premium, responsive review experience. */
+.nova-reviews-section { scroll-margin-top: 28px; }
+.reviews-overview {
+  display: grid;
+  grid-template-columns: minmax(170px, .35fr) 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.reviews-score-panel, .reviews-trust-note, .reviews-list-panel, .review-form {
+  border: 1px solid rgba(218,169,83,.2);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), #0b0b0f;
+}
+.reviews-score-panel { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 22px; }
+.reviews-score { color: #f2d28e; font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+.reviews-stars, .review-card-stars { color: #e9b75e; letter-spacing: .12em; }
+.reviews-count, .review-product-label, .reviews-trust-note p, .review-form-desc, .review-storage-note { color: var(--text-muted); font-size: .8rem; line-height: 1.65; }
+.reviews-trust-note { display: flex; flex-direction: column; justify-content: center; padding: 22px 26px; }
+.reviews-trust-note strong { color: var(--text-primary); font-family: var(--font-display); font-size: 1.45rem; }
+.reviews-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 20px; align-items: start; }
+.reviews-list-panel, .review-form { padding: 22px; min-width: 0; }
+.reviews-list-heading, .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.reviews-list-heading { margin-bottom: 14px; }
+.reviews-list-heading h3, .review-form h3 { font-family: var(--font-display); font-size: 1.5rem; }
+.reviews-sort { width: auto; min-width: 145px; }
+.reviews-list { display: grid; gap: 12px; }
+.review-card { padding: 16px; border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius-sm); background: rgba(255,255,255,.018); }
+.review-card-top strong { color: var(--text-primary); }
+.review-card-top time { color: var(--text-muted); font-size: .72rem; }
+.review-card-stars { margin-top: 8px; }
+.review-product-label { margin: 3px 0 7px; color: var(--gold-soft); }
+.review-card-message { color: var(--text-primary); font-size: .86rem; line-height: 1.7; overflow-wrap: anywhere; }
+.reviews-empty { padding: 24px 12px; color: var(--text-muted); text-align: center; line-height: 1.7; }
+.review-form { display: grid; gap: 10px; }
+.review-form > label { color: var(--text-primary); font-size: .78rem; font-weight: 600; }
+.review-form .input-control, .review-form .select-control { width: 100%; }
+.review-message { min-height: 112px; resize: vertical; }
+.review-form .btn { width: 100%; margin-top: 4px; }
+.review-storage-note { font-size: .7rem; }
+@media (max-width: 960px) {
+  .reviews-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .reviews-overview { grid-template-columns: 1fr; }
+  .reviews-list-panel, .review-form { padding: 16px; }
+  .reviews-list-heading { align-items: flex-start; flex-direction: column; }
+  .reviews-sort { width: 100%; }
+  .review-card-top { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
