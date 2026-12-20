@@ -1886,3 +1886,67 @@ ul, ol { padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .bundle-deal-card, .bundle-deal-img { transition: none; }
 }
+
+
+/* NOVA TECH accessibility and all-device usability pass. */
+@media (max-width: 960px) {
+  .topbar {
+    height: auto;
+    min-height: var(--topbar-height);
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-block: 10px;
+  }
+  .topbar-search {
+    display: block;
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 2px;
+  }
+  .topbar-search .search-input {
+    min-height: 44px;
+    width: 100%;
+  }
+}
+.topbar .icon-btn,
+.sidebar-link,
+.btn,
+.cat-filter-btn,
+.compare-toggle-btn,
+.finish-btn,
+.mode-btn,
+.qty-btn {
+  min-height: 44px;
+}
+.input-control,
+.select-control {
+  min-height: 44px;
+}
+#results-summary {
+  min-height: 1.5em;
+}
+.product-media[role="button"]:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  scroll-margin-block: 100px;
+}
+@media (max-width: 640px) {
+  .topbar {
+    padding-inline: 12px;
+  }
+  .topbar-actions {
+    gap: 2px;
+  }
+  .topbar .icon-btn {
+    min-width: 40px;
+    padding-inline: 7px;
+  }
+  .topbar-search {
+    margin-top: 2px;
+  }
+}
