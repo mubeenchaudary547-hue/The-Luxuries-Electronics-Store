@@ -634,8 +634,9 @@ function toggleCompare(productId) {
 }
 
 function renderCompare() {
-  const items = state.compare.map(findProduct).filter(Boolean).slice(0, 3);
+  const items = [...new Set(state.compare)].map(findProduct).filter(Boolean).slice(0, 3);
   state.compare = items.map((p) => p.id);
+  saveStorage(STORAGE_KEYS.compare, state.compare);
 
   if (items.length === 0) {
     $('compare-container').innerHTML = `
