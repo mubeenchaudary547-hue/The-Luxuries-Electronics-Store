@@ -85,7 +85,7 @@
             <span>Compare</span>
             <span class="sidebar-meta tabular" id="sidebar-compare-count">3</span>
           </button>
-          <button type="button" class="sidebar-link" data-review-jump>
+          <button type="button" class="sidebar-link" data-view-link="reviews">
             <span aria-hidden="true">★</span><span>Customer Reviews</span>
           </button>
 
@@ -623,6 +623,10 @@
             </div>
 
 
+          </section>
+
+          <!-- VIEW: CUSTOMER REVIEWS (separate from About & Care) -->
+          <section class="app-view" id="view-reviews" data-view="reviews" hidden>
             <!-- Customer Reviews: locally stored prototype; shared publishing requires a backend. -->
             <section class="content-section section-divider nova-reviews-section" id="customer-reviews" aria-labelledby="reviews-title">
               <div class="section-header">
@@ -687,7 +691,10 @@
                 </form>
               </div>
             </section>
+          </section>
 
+          <!-- VIEW 7B: ABOUT NEWSLETTER -->
+          <section class="app-view" id="view-about-newsletter" data-view="about" hidden>
             <div class="content-section newsletter-section">
               <div class="newsletter-inner">
                 <div>
