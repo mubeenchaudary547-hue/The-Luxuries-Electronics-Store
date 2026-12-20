@@ -85,6 +85,9 @@
             <span>Compare</span>
             <span class="sidebar-meta tabular" id="sidebar-compare-count">3</span>
           </button>
+          <button type="button" class="sidebar-link" data-review-jump>
+            <span aria-hidden="true">★</span><span>Customer Reviews</span>
+          </button>
 
           <p class="sidebar-group-label">Studio &amp; Account</p>
           <button type="button" class="sidebar-link" data-view-link="orders">
@@ -618,6 +621,71 @@
                 </details>
               </div>
             </div>
+
+
+            <!-- Customer Reviews: locally stored prototype; shared publishing requires a backend. -->
+            <section class="content-section section-divider nova-reviews-section" id="customer-reviews" aria-labelledby="reviews-title">
+              <div class="section-header">
+                <div>
+                  <p class="section-kicker">The NOVA Community</p>
+                  <h2 class="section-title" id="reviews-title">Customer Reviews</h2>
+                </div>
+                <p class="section-subtitle">Read feedback and share your experience with NOVA TECH.</p>
+              </div>
+              <div class="reviews-overview">
+                <div class="reviews-score-panel">
+                  <span class="reviews-score" id="reviews-average">—</span>
+                  <span class="reviews-stars" id="reviews-average-stars" aria-label="No ratings yet">☆☆☆☆☆</span>
+                  <span class="reviews-count" id="reviews-count">No reviews yet</span>
+                </div>
+                <div class="reviews-trust-note">
+                  <strong>Your experience matters.</strong>
+                  <p>Tell other shoppers what worked well and what we can improve.</p>
+                </div>
+              </div>
+              <div class="reviews-layout">
+                <div class="reviews-list-panel">
+                  <div class="reviews-list-heading">
+                    <h3>Community feedback</h3>
+                    <label class="sr-only" for="reviews-sort">Sort reviews</label>
+                    <select class="select-control reviews-sort" id="reviews-sort">
+                      <option value="newest">Newest first</option>
+                      <option value="highest">Highest rated</option>
+                      <option value="lowest">Lowest rated</option>
+                    </select>
+                  </div>
+                  <div class="reviews-list" id="reviews-list" aria-live="polite">
+                    <p class="reviews-empty">No customer reviews yet. Be the first to share your experience.</p>
+                  </div>
+                </div>
+                <form class="review-form" id="review-form">
+                  <div>
+                    <p class="section-kicker">Your voice</p>
+                    <h3>Write a review</h3>
+                    <p class="review-form-desc">A helpful, respectful review helps the NOVA community.</p>
+                  </div>
+                  <label for="review-name">Your name</label>
+                  <input class="input-control" id="review-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="Enter your name" required />
+                  <label for="review-product">Reviewing</label>
+                  <select class="select-control" id="review-product" name="product" required>
+                    <option value="store">Overall NOVA TECH experience</option>
+                  </select>
+                  <label for="review-rating">Your rating</label>
+                  <select class="select-control" id="review-rating" name="rating" required>
+                    <option value="5">★★★★★ — Excellent</option>
+                    <option value="4">★★★★☆ — Very good</option>
+                    <option value="3">★★★☆☆ — Good</option>
+                    <option value="2">★★☆☆☆ — Could be better</option>
+                    <option value="1">★☆☆☆☆ — Poor</option>
+                  </select>
+                  <label for="review-message">Your review</label>
+                  <textarea class="input-control review-message" id="review-message" name="message" rows="4" minlength="10" maxlength="600" placeholder="Share details about your experience (10–600 characters)." required></textarea>
+                  <button type="submit" class="btn btn-primary">Submit review</button>
+                  <p class="form-feedback" id="review-feedback" role="status" aria-live="polite"></p>
+                  <p class="review-storage-note">Prototype notice: reviews are saved only in this browser on this device. They are not published to other visitors until a shared review service is connected.</p>
+                </form>
+              </div>
+            </section>
 
             <div class="content-section newsletter-section">
               <div class="newsletter-inner">
