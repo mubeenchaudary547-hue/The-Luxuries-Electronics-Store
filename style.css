@@ -963,7 +963,7 @@ ul, ol { padding: 0; list-style: none; }
 .order-card-head strong { font-size: 1rem; color: var(--champagne); }
 .order-card-head span { font-size: 0.8rem; color: var(--text-muted); }
 
-.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: stretch; }
+.about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr); gap: clamp(24px, 4vw, 48px); align-items: center; max-width: 1120px; margin-inline: auto; }
 .about-copy { display: flex; flex-direction: column; justify-content: center; }
 .about-copy .section-title { margin-bottom: 16px; }
 .about-metrics {
@@ -972,8 +972,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 .metric-item dt { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
 .metric-item dd { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; color: var(--champagne); line-height: 1; }
-.about-visual { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); }
-.about-img { width: 100%; height: 100%; min-height: 420px; max-height: 680px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 24%; }
+.about-visual { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); max-width: 480px; width: 100%; justify-self: end; background: #111; }
+.about-img { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: 9 / 16; object-fit: cover; object-position: center 18%; }
 
 .testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .testimonial-card {
