@@ -634,7 +634,9 @@ function toggleCompare(productId) {
 }
 
 function renderCompare() {
-  const items = state.compare.map(findProduct).filter(Boolean);
+  const items = state.compare.map(findProduct).filter(Boolean).slice(0, 3);
+  state.compare = items.map((p) => p.id);
+
   if (items.length === 0) {
     $('compare-container').innerHTML = `
       <div class="empty-state">
@@ -649,27 +651,34 @@ function renderCompare() {
     return;
   }
 
-  const optionsHTML = (selectedId) => PRODUCTS.map((p) => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+  const optionsHTML = (selectedId) => PRODUCTS
+    .filter((p) => p.id === selectedId || !items.some((chosen) => chosen.id === p.id))
+    .map((p) => `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+
   const specRows = [0, 1, 2, 3].map((i) => `
     <tr>
       <th class="compare-label-col">Spec ${i + 1}</th>
-      ${items.map((p) => `<td><span style="color:var(--text-muted);font-size:0.75rem;display:block;">${esc(p.specs[i].label)}</span><strong>${esc(p.specs[i].value)}</strong></td>`).join('')}
+      ${items.map((p) => `<td><span class="compare-spec-label">${esc(p.specs[i].label)}</span><strong>${esc(p.specs[i].value)}</strong></td>`).join('')}
     </tr>
   `).join('');
 
   $('compare-container').innerHTML = `
-    <div class="compare-scroll">
+    <div class="compare-scroll" tabindex="0" aria-label="Side-by-side device comparison; scroll horizontally if needed">
       <table class="compare-table">
         <thead>
           <tr>
             <th class="compare-label-col">Device</th>
             ${items.map((p, idx) => `
-              <th>
-                <select class="input-control select-control compare-select" data-compare-slot="${idx}" aria-label="Swap comparison device ${idx + 1}">
+              <th class="compare-device-head">
+                <label class="sr-only" for="compare-select-${idx}">Comparison device ${idx + 1}</label>
+                <select id="compare-select-${idx}" class="input-control select-control compare-select" data-compare-slot="${idx}">
                   ${optionsHTML(p.id)}
                 </select>
-                <img src="${p.image}" alt="${esc(p.name)}" class="compare-prod-img ${p.tintClass}" style="${p.imageStyle}" loading="lazy" decoding="async" />
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div class="compare-image-frame">
+                  <img src="${p.image}" alt="${esc(p.name)}" class="compare-prod-img ${p.tintClass}" loading="lazy" decoding="async" />
+                </div>
+                <strong class="compare-device-name">${esc(p.name)}</strong>
+                <div class="compare-device-actions">
                   <button type="button" class="btn-link" data-open-3d="${p.id}">3D View</button>
                   <button type="button" class="drawer-remove-btn" data-toggle-compare="${p.id}">Remove</button>
                 </div>
@@ -699,8 +708,13 @@ function renderCompare() {
   $('compare-container').querySelectorAll('[data-compare-slot]').forEach((sel) => {
     sel.addEventListener('change', () => {
       const slot = Number(sel.getAttribute('data-compare-slot'));
-      state.compare[slot] = Number(sel.value);
-      state.compare = [...new Set(state.compare)];
+      const nextId = Number(sel.value);
+      if (state.compare.some((id, index) => index !== slot && id === nextId)) {
+        renderCompare();
+        showToast('Device already selected', 'Choose a different model for this comparison slot.');
+        return;
+      }
+      state.compare[slot] = nextId;
       saveStorage(STORAGE_KEYS.compare, state.compare);
       updateCounts();
       renderCompare();
@@ -1219,6 +1233,7 @@ function bindEvents() {
     const reviewJump = e.target.closest('[data-review-jump]');
     if (reviewJump) {
       e.preventDefault();
+      switchView('about');
       const section = $('customer-reviews');
       section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       $('review-name').focus({ preventScroll: true });
