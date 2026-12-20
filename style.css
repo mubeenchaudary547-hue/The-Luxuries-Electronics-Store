@@ -2074,3 +2074,26 @@ ul, ol { padding: 0; list-style: none; }
   .compare-table th:not(.compare-label-col), .compare-table td { min-width: 185px; }
   .compare-image-frame { height: 145px; }
 }
+
+
+/* Customer review controls: strong contrast and clear 1–5 star choices. */
+.review-form .select-control,
+.reviews-list-heading .reviews-sort,
+#review-product,
+#review-rating {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #111111 !important;
+  border: 1px solid rgba(218,169,83,.55);
+  color-scheme: dark;
+}
+.review-form .select-control option,
+.reviews-list-heading .reviews-sort option {
+  color: #ffffff;
+  background-color: #111111;
+}
+.review-form .select-control:focus,
+.reviews-list-heading .reviews-sort:focus {
+  outline: 2px solid #e9b75e;
+  outline-offset: 2px;
+}
