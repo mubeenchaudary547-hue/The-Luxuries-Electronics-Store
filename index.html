@@ -672,11 +672,12 @@
                   </select>
                   <label for="review-rating">Your rating</label>
                   <select class="select-control" id="review-rating" name="rating" required>
-                    <option value="5">★★★★★ — Excellent</option>
-                    <option value="4">★★★★☆ — Very good</option>
-                    <option value="3">★★★☆☆ — Good</option>
-                    <option value="2">★★☆☆☆ — Could be better</option>
-                    <option value="1">★☆☆☆☆ — Poor</option>
+                    <option value="" disabled selected>Select your rating (1–5 stars)</option>
+                    <option value="1">1 Star — ★☆☆☆☆</option>
+                    <option value="2">2 Stars — ★★☆☆☆</option>
+                    <option value="3">3 Stars — ★★★☆☆</option>
+                    <option value="4">4 Stars — ★★★★☆</option>
+                    <option value="5">5 Stars — ★★★★★</option>
                   </select>
                   <label for="review-message">Your review</label>
                   <textarea class="input-control review-message" id="review-message" name="message" rows="4" minlength="10" maxlength="600" placeholder="Share details about your experience (10–600 characters)." required></textarea>
