@@ -87,15 +87,6 @@
           </button>
 
           <p class="sidebar-group-label">Studio &amp; Account</p>
-          <button type="button" class="sidebar-link" data-view-link="about">
-            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <span>About Mubeen</span>
-          </button>
           <button type="button" class="sidebar-link" data-view-link="orders">
             <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -115,13 +106,6 @@
             <span>About &amp; Care</span>
           </button>
         </nav>
-
-        <button type="button" class="sidebar-founder" data-view-link="about" aria-label="About Mubeen">
-          <div class="sidebar-founder-copy">
-            <strong>Mubeen</strong>
-            <span>Founder · Lead Director</span>
-          </div>
-        </button>
 
       </aside>
 
@@ -240,28 +224,10 @@
                   </div>
                 </div>
 
-                <!-- Featured 3D-Tilt Card -->
-                <article class="hero-featured tilt-card" aria-label="Featured flagship product">
-                  <div class="hero-featured-media" data-open-product="1" role="button" tabindex="0">
-                    <img
-                      src="./public/assets/products/smartphone.jpg"
-                      alt="Nova Aura X1 Pro Titanium smartphone"
-                      class="hero-featured-img"
-                    />
-                  </div>
-                  <div class="hero-featured-body">
-                    <p class="hero-featured-meta">Featured Release · Grade 5 Titanium</p>
-                    <h2 class="hero-featured-title">Aura X1 Pro Titanium</h2>
-                    <div class="hero-featured-price-row">
-                      <span class="price-current tabular">Rs. 279,900</span>
-                      <span class="price-original tabular">Rs. 319,900</span>
-                    </div>
-                    <div class="hero-featured-actions">
-                      <button type="button" class="btn btn-primary btn-sm" data-quick-add="1">Add to Bag</button>
-                      <button type="button" class="btn-link" data-open-3d="1">3D Interior</button>
-                    </div>
-                  </div>
-                </article>
+                <div class="hero-founder-visual" aria-label="Mubeen, founder of NOVA TECH">
+                  <img src="./public/assets/team/mubeen-about.webp" alt="Mubeen, founder of NOVA TECH" class="hero-founder-img" fetchpriority="high" />
+                  <span class="hero-founder-caption">Mubeen · Founder</span>
+                </div>
               </div>
 
               <div class="hero-strip">
@@ -558,7 +524,7 @@
           </section>
 
           <!-- ============================================================
-               VIEW 7: ABOUT, TESTIMONIALS, FAQ & NEWSLETTER
+               VIEW 7: ABOUT & CLIENT CARE
                ============================================================ -->
           <section class="app-view" id="view-about" data-view="about" hidden>
             <div class="content-section">
@@ -642,8 +608,7 @@
             <div class="footer-col">
               <h3 class="footer-heading">Studio</h3>
               <ul class="footer-links">
-                <li><button type="button" class="footer-link-btn" data-view-link="team">About Mubeen</button></li>
-                <li><button type="button" class="footer-link-btn" data-view-link="orders">Saved &amp; Orders</button></li>
+                                <li><button type="button" class="footer-link-btn" data-view-link="orders">Saved &amp; Orders</button></li>
                 <li><button type="button" class="footer-link-btn" data-view-link="about">About &amp; Care</button></li>
               </ul>
             </div>
